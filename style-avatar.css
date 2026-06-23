@@ -1,0 +1,148 @@
+/* ==========================================
+   1. الـ VARIABLES والألوان الأساسية للسيستم
+   ========================================== */
+   :root {
+    --neon-blue: #00f0ff;      /* اللون الأزرق النيون المشع */
+    --bg-dark: #000000;        /* الخلفية السوداء الداكنة */
+    --bg-card: #050b14;        /* لون الكروت والصناديق */
+    --text-gray: #9ca3af;      /* لون النصوص الثانوية */
+}
+
+/* ==========================================
+   2. الإعدادات العامة لباج المتصفح (Body)
+   ========================================== */
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace; /* خط الـ System الأسطوري */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ==========================================
+   3. الحاوية الرئيسية للسيستم (Container)
+   ========================================== */
+.system-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--bg-dark);
+    border: 2px solid var(--neon-blue);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.4); /* تأثير الإشعاع النيون */
+}
+
+/* ==========================================
+   4. هيدر الصفحة والخط الفاصل (Header & Divider)
+   ========================================== */
+.header-system {
+    text-align: center;
+}
+
+.header-system h1 {
+    font-size: 30px;
+    color: var(--neon-blue);
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px var(--neon-blue);
+    margin: 0 0 5px 0;
+}
+
+.status-subtitle {
+    font-size: 12px;
+    color: var(--text-gray);
+    letter-spacing: 2px;
+}
+
+.divider-neon {
+    border-bottom: 1px dashed var(--neon-blue);
+    margin: 20px 0;
+    opacity: 0.7;
+}
+
+/* ==========================================
+   5. الاستمارة والـ Inputs (Form & Selects)
+   ========================================== */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: var(--neon-blue);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.input-group select {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    padding: 12px;
+    color: #ffffff;
+    font-family: monospace;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    transition: border 0.3s ease;
+}
+
+.input-group select:focus {
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+/* ==========================================
+   6. صندوق معاينة الصورة (Avatar Preview)
+   ========================================== */
+.preview-box {
+    background-color: var(--bg-card);
+    border: 1px dashed rgba(0, 240, 255, 0.3);
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.preview-box img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 2px solid var(--neon-blue);
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    margin-top: 5px;
+}
+
+/* ==========================================
+   7. زر الـ Suivant (Button Action)
+   ========================================== */
+.btn-block {
+    width: 100%;
+    background: transparent;
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    padding: 14px;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-block:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--neon-blue);
+}

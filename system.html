@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SYSTEM v1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="system-container">
+
+        <div class="timer-section">
+            TIME LEFT: <span id="timer-val">24:00:00</span>
+        </div>
+
+        <div id="penalty-window" class="hidden">
+            <h2>[ DANGER: PENALTY QUEST ACTIVATED ]</h2>
+            <div class="divider-red"></div>
+            <p>لقد فشلت في إكمال المهمات اليومية في الوقت المحدد!</p>
+            <p class="penalty-instruction">العقاب: قم بـ 150 ضغط (Pushups) فوراً لإعادة فتح السيستم.</p>
+            <button class="btn-penalty" onclick="clearPenalty()">I COMPLETED THE PENALTY</button>
+        </div>
+
+        <div class="header-system">
+            <h1>[ THE SYSTEM ]</h1>
+            <div class="status-subtitle">STATUS WINDOW</div>
+        </div>
+
+        <div class="divider-neon"></div>
+
+        <div class="player-info">
+            <div>NAME: <span class="white-text" id="display-name">UNKNOWN HUNTER</span></div>
+            <div>RANK: <span class="white-text" id="rank-val" style="color: var(--neon-red); font-weight: bold;">F</span></div>
+            <div>LEVEL: <span class="white-text" id="level-val">1</span></div>
+        </div>
+
+        <div class="xp-container">
+            <div class="xp-bar" style="width: 100%; background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden; position: relative;">
+                <div id="xp-bar-fill" style="width: 0%; background: #00f0ff; height: 100%; transition: width 0.4s ease; box-shadow: 0 0 10px #00f0ff;"></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-name">STR (Strength)</span>
+                <span class="stat-val" id="str-val">10</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-name">INT (Intelligence)</span>
+                <span class="stat-val" id="int-val">10</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-name">AGI (Agility)</span>
+                <span class="stat-val" id="agi-val">10</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-name">WIL (Willpower)</span>
+                <span class="stat-val" id="wil-val">10</span>
+            </div>
+        </div>
+
+        <div class="quest-section">
+            <div class="quest-title">DAILY QUESTS</div>
+
+            <div class="quest-item" id="quest-1" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <span class="quest-text" id="workout-title">[Daily] Physical Training</span>
+                    <button class="btn-complete" onclick="completeQuest('str')">COMPLETE QUEST</button>
+                </div>
+
+                <div id="workout-details" style="color: #9ca3af; font-size: 13px; line-height: 1.6;">
+                    Loading training protocol...
+                </div>
+
+                <div id="rest-timer-container" class="hidden"
+                    style="width: 100%; background: rgba(0,240,255,0.1); padding: 8px; border-radius: 4px; text-align: center; margin-top: 5px; box-sizing: border-box; border: 1px solid rgba(0,240,255,0.3);">
+                    <span style="color: #fff;">REST TIME: </span>
+                    <span id="rest-timer-val" style="color: var(--neon-blue); font-weight: bold;">01:00</span>
+                </div>
+                <button id="btn-rest" class="btn-complete" style="font-size: 11px; padding: 4px 10px; margin-top: 5px;"
+                    onclick="startRestTimer()">START REST TIMER</button>
+            </div>
+
+            <div class="quest-item" id="quest-2">
+                <span class="quest-text">[Daily] Mind Training (Coding & Study)</span>
+                <button class="btn-complete" onclick="completeQuest('int')">COMPLETE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-modal" class="hidden-modal">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+            <button onclick="closeCustomModal()"
+                style="margin-top: 20px; background: transparent; border: 1px solid #00f0ff; color: #00f0ff; padding: 6px 15px; font-family: monospace; cursor: pointer; font-weight: bold; text-transform: uppercase;">[
+                CLOSE ]</button>
+        </div>
+    </div>
+    <audio id="bg-music" loop autoplay>
+        <source src="08.mp3" type="audio/mpeg">
+    </audio>
+    
+
+    <script src="js-system.js"></script>
+</body>
+
+</html>

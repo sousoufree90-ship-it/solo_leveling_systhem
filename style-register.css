@@ -1,0 +1,134 @@
+:root {
+    --neon-blue: #00f0ff;
+    --neon-gold: #ffd700;
+    --bg-dark: #000000;
+    --bg-card: #050b14;
+}
+
+body {
+    background: var(--bg-dark);
+    color: #fff;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.system-container {
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid var(--neon-blue);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+    background: var(--bg-dark);
+}
+
+.header-system {
+    text-align: center;
+}
+
+.header-system h1 {
+    color: var(--neon-blue);
+    text-shadow: 0 0 15px var(--neon-blue);
+}
+
+.status-subtitle {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.divider-neon {
+    border-bottom: 1px dashed var(--neon-blue);
+    margin: 20px 0;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: var(--neon-blue);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    padding: 12px;
+    color: white;
+    font-family: monospace;
+    border-radius: 4px;
+}
+
+.btn-block {
+    width: 100%;
+    background: transparent;
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    padding: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: monospace;
+}
+
+.btn-block:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 12px var(--neon-blue);
+}
+
+/* الـ Modal الكبيرة في شطر الشاشة */
+#hero-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 35px;
+    width: 90%;
+    max-width: 480px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.modal-rank-god {
+    border: 3px solid var(--neon-gold);
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.6);
+}
+
+.hidden-modal {
+    display: none !important;
+}
+
+@keyframes pulse {
+    from {
+        text-shadow: 0 0 10px #00f0ff;
+    }
+
+    to {
+        text-shadow: 0 0 30px #00f0ff, 0 0 40px #00f0ff;
+    }
+}

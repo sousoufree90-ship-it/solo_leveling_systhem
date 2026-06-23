@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SYSTEM - WELCOME</title>
+    <link rel="stylesheet" href="style-welcome.css">
+</head>
+
+<body>
+
+    <div class="system-container" style="text-align: center; padding-top: 100px;">
+        
+        <div class="header-system">
+            <h1 style="font-size: 36px; letter-spacing: 4px;">THE SYSTEM</h1>
+            <div class="status-subtitle">LEVEL UP YOUR REAL LIFE</div>
+        </div>
+        
+
+        <div class="divider-neon" style="margin: 40px auto; width: 80%;"></div>
+
+        <div class="welcome-message" style="font-family: monospace; color: #fff; margin-bottom: 50px; font-size: 18px;">
+            <p>[ SYSTEM INITIALIZATION COMPLETED ]</p>
+            <p style="color: var(--neon-blue); margin-top: 10px;">Are you ready to become a Hunter?</p>
+        </div>
+
+        <!-- البوطون هذي توة تهز ديريكت لصفحة التسجيل -->
+        <button class="btn-block" onclick="goToRegister()" style="max-width: 300px; margin: 0 auto; padding: 15px;">
+            START SYSTEM [ابدأ]
+        </button>
+
+    </div>
+
+    <script>
+        function goToRegister() {
+            window.location.href = "register.html";
+        }
+    </script>
+</body>
+
+</html>

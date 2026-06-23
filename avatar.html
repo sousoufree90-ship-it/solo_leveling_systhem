@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SYSTEM - CHARACTER CREATION</title>
+    <link rel="stylesheet" href="style-avatar.css">
+</head>
+
+<body>
+
+    <div class="system-container">
+        
+        <div class="header-system">
+            <h1>CHARACTER CREATION</h1>
+            <div class="status-subtitle">STEP 2: DESIGN YOUR AVATAR</div>
+        </div>
+
+        <div class="divider-neon"></div>
+
+        <div class="preview-box" id="avatar-preview" style="position: relative; overflow: hidden; width: 250px; height: 250px; margin: 0 auto; background: #000; border: 2px solid #00f0ff; border-radius: 8px;">
+            <img id="main-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+        </div>
+
+        <div class="form-container" style="margin: 20px 0;">
+            
+            <div class="input-group">
+                <label>SELECT HUNTER STYLE / اختر مظهر الصياد</label>
+                <select id="input-body">
+                    <option value="" disabled selected>Select Style...</option>
+                    <option value="01">Shadow Aura (01)</option>
+                    <option value="02">Monarch Lightning (02)</option>
+                    <option value="03">Dragon Monarch (03)</option>
+                </select>
+            </div>
+            
+
+        </div>
+        <audio id="bg-music" loop>
+            <source src="solo-leveling-theme.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- بوطون باش تشغل وتوقف الغناية وقت اللي تحب -->
+        <button onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #00f0ff; border: none; padding: 10px; cursor: pointer; border-radius: 50%;">
+            🎵
+        </button>
+
+        <div class="divider-neon"></div>
+
+        <button class="btn-block" onclick="saveAvatarAndProceed()">
+            CONFIRM CHARACTER [تأكيد]
+        </button>
+
+    </div>
+
+    <script src="js-avatar.js"></script>
+    <script>
+        function saveAvatarAndProceed() {
+            try {
+                // نسيفو الاختيار قبل ما نتعداو
+                if (typeof previewAvatar === "function") {
+                    previewAvatar(); 
+                }
+            } catch (err) {
+                console.log("Avatar save error:", err);
+            }
+            window.location.href = "system.html"; 
+        }
+    </script>
+</body>
+
+</html>
